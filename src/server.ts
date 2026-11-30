@@ -59,6 +59,11 @@ import { getFoldingRanges } from './folding.js';
 import { getDocumentFormattingEdits, getOnTypeFormattingEdits } from './formatting.js';
 import { getSemanticTokens, semanticTokenLegend } from './semantic-tokens.js';
 import { getSignatureHelp } from './signature-help.js';
+import {
+	recheckAllInDependencyOrder,
+	recheckInDependencyOrder,
+	recheckStaleDependencies,
+} from './stale-files.js';
 import { DiscoveredTest, findTests } from './test-discovery.js';
 import { findExpressionInParsedFile, isImportPath } from './symbol-lookup.js';
 import {
@@ -269,7 +274,8 @@ function sendDiagnosticsForFile(uri: string, parsed: ParsedFile, version?: numbe
  * Dateien, die eine geänderte Datei importieren und noch mit dem alten Stand der Import-Typen
  * geprüft sind. Ihr Recheck kostet ein Vielfaches des Parsens der getippten Datei und würde beim
  * Tippen jede Anfrage blockieren, deshalb läuft er erst nach einer Pause oder wenn eine Anfrage
- * die Datei braucht. Die Reihenfolge (Importierte vor Importeuren) bleibt erhalten.
+ * die Datei braucht. Die Reihenfolge der Vormerkung ist beliebig, geprüft wird in
+ * Abhängigkeitsreihenfolge (siehe stale-files.ts).
  */
 const staleDependents = new Set<string>();
 const staleDependentsDelayMs = 300;
@@ -296,23 +302,23 @@ function restartStaleDependentsTimer(): void {
 }
 
 /**
- * Rechecked die vorgemerkten Importeure und sendet ihre Diagnostics. Mit untilPath nur bis
- * einschließlich dieser Datei (sie importiert vorgemerkte Dateien nur, wenn diese früher stehen).
+ * Rechecked die vorgemerkten Importeure und sendet ihre Diagnostics. Mit path nur diese Datei samt
+ * den vorgemerkten Dateien, die sie importiert.
  */
-function recheckStaleDependents(untilPath?: string): void {
-	if (untilPath !== undefined && !staleDependents.has(untilPath)) {
-		return;
+function recheckStaleDependents(path?: string): void {
+	if (path === undefined) {
+		recheckAllInDependencyOrder(staleDependents, getDependencyPaths, recheckDocument);
 	}
-	for (const dependentPath of [...staleDependents]) {
-		staleDependents.delete(dependentPath);
-		recheckDocument(dependentPath);
-		if (dependentPath === untilPath) {
-			break;
-		}
+	else {
+		recheckInDependencyOrder(staleDependents, path, getDependencyPaths, recheckDocument);
 	}
 	if (!staleDependents.size) {
 		clearTimeout(staleDependentsTimer);
 	}
+}
+
+function getDependencyPaths(path: string): string[] {
+	return parsedDocuments[path]?.dependencies?.map(dependency => dependency.fullPath) ?? [];
 }
 
 /**
@@ -336,7 +342,12 @@ function processDocumentChange(textDocument: TextDocument): void {
 		return;
 	}
 	const path = uriToPath(textDocument.uri);
+	// Sonst wird die Datei gegen Importe geprüft, die selbst noch auf ihren Recheck warten. Die
+	// Abhängigkeiten des bisherigen Stands, neue Importe lädt loadFile ohnehin frisch.
+	recheckStaleDependencies(staleDependents, path, getDependencyPaths, recheckDocument);
 	const parsed = parseDocumentByCode(text, path);
+	// Ist mit dem neuen Inhalt geprüft.
+	staleDependents.delete(path);
 	sendDiagnosticsForFile(textDocument.uri, parsed, textDocument.version);
 	const emptyLiterals: EmptyLiteralsParams = {
 		uri: textDocument.uri,
@@ -450,7 +461,10 @@ connection.onDidChangeWatchedFiles(changeParams => {
 			notifyTestsChanged(path, []);
 		}
 	});
-	transitivelyAffected.forEach(recheckDocument);
+	// In Abhängigkeitsreihenfolge, sonst sieht ein Importeur neue und alte Typen gemischt.
+	changedFilePaths.forEach(path => staleDependents.delete(path));
+	transitivelyAffected.forEach(path => staleDependents.add(path));
+	recheckStaleDependents();
 });
 
 //#region autocomplete
