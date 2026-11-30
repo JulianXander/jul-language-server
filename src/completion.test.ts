@@ -613,6 +613,19 @@ describe('getFieldReferenceCompletionItems', () => {
 		expect(fieldReferenceItems('F = (q: Integer) :> Text', 'F').map(item => item.label))
 			.to.deep.equal(['ParamsType', 'ReturnType']);
 	});
+
+	it('bietet bei benannten Captures die Gruppennamen an', () => {
+		expect(fieldReferenceItems('c = matchRegex(§2026-10§ regex§(?<year>[0-9]{4})-(?<month>[0-9]{2})?§)/namedCaptures', 'c'))
+			.to.deep.equal([{ label: 'year', detail: 'Text' }, { label: 'month', detail: 'Or(Empty Text)' }]);
+	});
+
+	it('bietet bei einem Regex-Typ die Captures als Typwerte an', () => {
+		expect(fieldReferenceItems('P = TypeOf(regex§(?<year>[0-9]{4})§)', 'P'))
+			.to.deep.equal([
+				{ label: 'NamedCaptures', detail: 'TypeOf([year: Text])' },
+				{ label: 'UnnamedCaptures', detail: 'TypeOf([Text Text])' },
+			]);
+	});
 });
 
 describe('getLambdaCompletionItem', () => {

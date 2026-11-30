@@ -584,6 +584,8 @@ function getTypePropertyNames(type: CompileTimeType): string[] {
 			return ['ParamsType', 'ReturnType'];
 		case 'parameters':
 			return type.singleNames.map(parameter => parameter.name);
+		case 'regex':
+			return ['NamedCaptures', 'UnnamedCaptures'];
 		case 'stream':
 			return ['ValueType'];
 		default:
