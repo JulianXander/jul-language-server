@@ -13,6 +13,7 @@ import {
 	TextLiteralType,
 } from 'jul-compiler/out/syntax-tree.js';
 import { builtInSymbols, findSymbolInScopesWithBuiltIns, getScopeSymbolTypeInfo } from 'jul-compiler/out/checker/checker.js';
+import { knownLanguages } from 'jul-compiler/out/parser/parser.js';
 import { isDefined, map } from 'jul-compiler/out/util.js';
 import { getDeclaredResolvedType, getParameterIndex, getResolvedType } from './util.js';
 
@@ -604,6 +605,22 @@ function textLiteralTypeToCompletionItem(value: TextLiteralType): CompletionItem
 }
 
 /**
+ * Je Sprachkennung ein Text mit Kennung davor (`regex§§`), der Cursor landet zwischen den §.
+ * Sortiert wird wie ein Wert-Symbol.
+ */
+export function getLanguageTextCompletionItems(positionKind: 'type' | 'value' | undefined): CompletionItem[] {
+	return [...knownLanguages].map(language => ({
+		label: language + '§§',
+		kind: CompletionItemKind.Snippet,
+		detail: 'Text mit Sprachkennung',
+		filterText: language,
+		insertText: language + '§$0§',
+		insertTextFormat: InsertTextFormat.Snippet,
+		sortText: getCompletionSortText(language, false, positionKind),
+	}));
+}
+
+/**
  * @param infixFunctionCall der schon getippte Infix-Aufruf, oder `'afterValue'` hinter einem Wert
  * ohne Punkt: Funktionen werden dann samt Klammern (und Punkt) als Snippet eingefügt.
  */
@@ -733,6 +750,7 @@ export function getCompletionItems(
 				return [
 					...lambdaCompletionItems,
 					...symbolsToCompletionItems(checkResult, allScopes, undefined, positionKind),
+					...getLanguageTextCompletionItems(positionKind),
 					...dictionaryLiteralFieldCompletionItems.map(completionItem => ({
 						...completionItem,
 						sortText: '2' + (completionItem.sortText ?? completionItem.label),
@@ -807,6 +825,7 @@ export function getCompletionItems(
 	return [
 		...lambdaCompletionItems,
 		...symbolsToCompletionItems(checkResult, allScopes, undefined, positionKind),
+		...getLanguageTextCompletionItems(positionKind),
 	];
 }
 

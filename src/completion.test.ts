@@ -538,6 +538,21 @@ describe('getCompletionItems', () => {
 		const aItem = completionItems('a = 1\nx = |\n').find(item => item.label === 'a');
 		expect(aItem?.insertText).to.equal(undefined);
 	});
+
+	it('bietet an einer normalen Stelle regex§§ mit dem Cursor zwischen den § an', () => {
+		const regexItem = completionItems('x = reg|\n').find(item => item.label === 'regex§§');
+		expect(regexItem?.insertText).to.equal('regex§$0§');
+	});
+
+	it('bietet an einer Argumentposition html§§ an', () => {
+		const items = completionItems('f = (a: Text) :> Text => a\nx = f(|)\n');
+		expect(items.some(item => item.label === 'html§§')).to.equal(true);
+	});
+
+	it('bietet nach dem Punkt keinen Text mit Sprachkennung an', () => {
+		const items = completionItems('x = [].|\n');
+		expect(items.some(item => item.label === 'regex§§')).to.equal(false);
+	});
 });
 
 describe('getValueBeforeCursor', () => {
