@@ -155,4 +155,19 @@ m = e/mes¦sage`;
 		expect(hoverAt(code)).to.equal(typeMarkdown('2'));
 	});
 	//#endregion Branching als Anweisung
+
+	//#region mehrzeilige Aufrufkette
+	it('ein Glied in einer Folgezeile zeigt dasselbe wie in der einzeiligen Kette', () => {
+		const multiline = hoverAt('x = [1 2]\n\t.filter((v: Integer) => true)\n\t.ma¦p((v: Integer) => v)');
+		const inline = hoverAt('x = [1 2].filter((v: Integer) => true).ma¦p((v: Integer) => v)');
+		expect(multiline).to.not.equal(undefined);
+		expect(multiline).to.equal(inline);
+	});
+	it('die Definition einer mehrzeiligen Kette zeigt denselben Typ wie die einzeilige', () => {
+		const multiline = hoverAt('¦x = [1 2]\n\t.map((v: Integer) => v)');
+		const inline = hoverAt('¦x = [1 2].map((v: Integer) => v)');
+		expect(multiline).to.not.equal(undefined);
+		expect(multiline).to.equal(inline);
+	});
+	//#endregion mehrzeilige Aufrufkette
 });

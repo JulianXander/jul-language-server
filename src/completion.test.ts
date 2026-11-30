@@ -524,6 +524,16 @@ describe('getCompletionItems', () => {
 		expect(mapItem?.insertText).to.equal('map($0)');
 	});
 
+	it('fügt nach dem Punkt am Anfang einer Folgezeile Name und Klammern ein', () => {
+		const mapItem = completionItems('x = [1]\n\t.|\n').find(item => item.label === 'map');
+		expect(mapItem?.insertText).to.equal('map($0)');
+	});
+
+	it('fügt nach dem Punkt hinter einem Glied in einer Folgezeile Name und Klammern ein', () => {
+		const mapItem = completionItems('x = [1]\n\t.map((v) => v)\n\t.|\n').find(item => item.label === 'map');
+		expect(mapItem?.insertText).to.equal('map($0)');
+	});
+
 	it('bietet an einer normalen Stelle Namen ohne Snippet an', () => {
 		const aItem = completionItems('a = 1\nx = |\n').find(item => item.label === 'a');
 		expect(aItem?.insertText).to.equal(undefined);
