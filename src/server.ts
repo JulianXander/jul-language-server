@@ -427,8 +427,11 @@ function parseDocumentByPath(path: string): void {
 
 connection.onDidChangeWatchedFiles(changeParams => {
 	flushPendingChanges();
-	// Monitored files have change in VSCode
+	// Für eine im Editor geöffnete Datei gilt der Editor-Inhalt, auch ungespeichert. Lädt der Editor
+	// den neuen Plattenstand, meldet er das selbst per didChange. Sonst würde der Plattenstand den
+	// Editor-Inhalt in parsedDocuments ersetzen und beim nächsten Recheck dessen Fehler melden.
 	const changedFilePaths = changeParams.changes
+		.filter(fileChange => !documents.get(fileChange.uri))
 		.map(fileChange => uriToPath(fileChange.uri))
 		.filter(path => {
 			return !!parsedDocuments[path];
@@ -456,8 +459,16 @@ connection.onDidChangeWatchedFiles(changeParams => {
 	// recalculate data
 	changedFilePaths.forEach((path) => {
 		parseDocumentByPath(path);
-		// Gelöscht: loadFile findet sie nicht mehr, onParsed kommt nicht.
-		if (isTestFilePath(path) && !parsedDocuments[path]) {
+		const parsed = parsedDocuments[path];
+		// Sonst blieben die Diagnostics des alten Inhalts stehen, bis die Datei als Importeur einer
+		// anderen neu geprüft wird.
+		if (parsed?.checked) {
+			sendDiagnosticsForFile(pathToUri(path), parsed);
+			return;
+		}
+		// Gelöscht (oder zu groß): loadFile liefert keinen Stand, onParsed kommt nicht.
+		connection.sendDiagnostics({ uri: pathToUri(path), diagnostics: [] });
+		if (isTestFilePath(path)) {
 			notifyTestsChanged(path, []);
 		}
 	});
