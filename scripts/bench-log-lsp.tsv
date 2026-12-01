@@ -491,3 +491,27 @@
 2026-11-24 15:25:54	74c0e63+	jul-compiler bb04418+	ADV-DEV-56627	yugioh	signatureHelp	591	0.06	0.15	0.54	nach getCurrentValue statt Stream-Feld getValue
 2026-11-24 15:25:54	74c0e63+	jul-compiler bb04418+	ADV-DEV-56627	yugioh	documentSymbol	3	9.48	9.73	9.73	nach getCurrentValue statt Stream-Feld getValue
 2026-11-24 15:25:54	74c0e63+	jul-compiler bb04418+	ADV-DEV-56627	yugioh	semanticTokens	3	13.70	14.21	14.21	nach getCurrentValue statt Stream-Feld getValue
+2026-12-01 17:03:23	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	didOpen -> diagnostics	53	12.56	259.40	2640.44	vor: Hinweis für _branch-Rückfall
+2026-12-01 17:03:23	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	didChange -> diagnostics	10	357.31	369.98	369.98	vor: Hinweis für _branch-Rückfall
+2026-12-01 17:03:23	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	tippen -> diagnostics	5	301.98	307.12	307.12	vor: Hinweis für _branch-Rückfall
+2026-12-01 17:03:23	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	tippen -> importeure fertig	5	930.85	1056.43	1056.43	vor: Hinweis für _branch-Rückfall
+2026-12-01 17:03:23	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	dauertippen -> diagnostics	3	392.54	445.86	445.86	vor: Hinweis für _branch-Rückfall
+2026-12-01 17:03:23	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	dauertippen -> max Abstand diagnostics	3	772.90	797.03	797.03	vor: Hinweis für _branch-Rückfall
+2026-12-01 17:03:23	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	hover	594	0.09	0.20	2.40	vor: Hinweis für _branch-Rückfall
+2026-12-01 17:03:23	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	definition	594	0.06	0.13	0.26	vor: Hinweis für _branch-Rückfall
+2026-12-01 17:03:23	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	completion	594	7.02	8.81	18.61	vor: Hinweis für _branch-Rückfall
+2026-12-01 17:03:23	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	signatureHelp	594	0.06	0.13	1.18	vor: Hinweis für _branch-Rückfall
+2026-12-01 17:03:23	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	documentSymbol	3	9.77	10.28	10.28	vor: Hinweis für _branch-Rückfall
+2026-12-01 17:03:23	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	semanticTokens	3	10.73	14.05	14.05	vor: Hinweis für _branch-Rückfall
+2026-12-01 17:04:46	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	didOpen -> diagnostics	53	13.51	275.95	2708.98	nach: Hinweis für _branch-Rückfall
+2026-12-01 17:04:46	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	didChange -> diagnostics	10	364.42	384.42	384.42	nach: Hinweis für _branch-Rückfall
+2026-12-01 17:04:46	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	tippen -> diagnostics	5	311.56	328.25	328.25	nach: Hinweis für _branch-Rückfall
+2026-12-01 17:04:46	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	tippen -> importeure fertig	5	966.77	985.74	985.74	nach: Hinweis für _branch-Rückfall
+2026-12-01 17:04:46	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	dauertippen -> diagnostics	3	399.15	458.67	458.67	nach: Hinweis für _branch-Rückfall
+2026-12-01 17:04:46	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	dauertippen -> max Abstand diagnostics	3	749.81	797.00	797.00	nach: Hinweis für _branch-Rückfall
+2026-12-01 17:04:46	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	hover	594	0.09	0.21	2.25	nach: Hinweis für _branch-Rückfall
+2026-12-01 17:04:46	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	definition	594	0.07	0.14	0.60	nach: Hinweis für _branch-Rückfall
+2026-12-01 17:04:46	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	completion	594	7.11	8.87	17.54	nach: Hinweis für _branch-Rückfall
+2026-12-01 17:04:46	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	signatureHelp	594	0.06	0.14	0.40	nach: Hinweis für _branch-Rückfall
+2026-12-01 17:04:46	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	documentSymbol	3	9.13	9.78	9.78	nach: Hinweis für _branch-Rückfall
+2026-12-01 17:04:46	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	semanticTokens	3	9.38	12.02	12.02	nach: Hinweis für _branch-Rückfall

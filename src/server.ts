@@ -400,6 +400,8 @@ const projectHost: ProjectHost = {
 	},
 	// Die jul-config.yaml der Datei entscheidet, der Server hält mehrere Projekte.
 	warnUnknown: readWarnUnknown,
+	// Hinweise zeigt nur der Editor, deshalb rechnet nur der Server sie aus.
+	reportBranchingFallback: true,
 	referenceIndex: referenceIndex,
 	onParsed: (parsed, previous) => {
 		unregisterDependencies(parsed.filePath, previous?.dependencies);
