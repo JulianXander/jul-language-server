@@ -2,7 +2,7 @@ import { ErrorCode, errorInfos } from 'jul-compiler/out/compiler-errors.js';
 import { CodeAction, CodeActionKind, Diagnostic, TextEdit } from 'vscode-languageserver-types';
 
 /**
- * Quick Fix "Warnung hier abschalten": eine Zeile `#ignore JUL<nr>` direkt über der Zeile,
+ * Quick Fix "Warnung oder Hinweis hier abschalten": eine Zeile `#ignore JUL<nr>` direkt über der Zeile,
  * in der die Warnung beginnt, gleich eingerückt. Der Kommentar gilt für genau diese Zeile.
  */
 export function getIgnoreCommentCodeActions(
@@ -41,12 +41,14 @@ export function createIgnoreCommentEdit(line: string, rowIndex: number, code: nu
 }
 
 /**
- * Nur Warnungen, und nicht die Warnungen über #ignore selbst: die behebt man am Kommentar.
+ * Warnungen und Hinweise, und nicht die Warnungen über #ignore selbst: die behebt man am Kommentar.
  */
 function isSuppressible(code: number): boolean {
 	if (code === ErrorCode.unusedIgnoreComment
 		|| code === ErrorCode.invalidIgnoreComment) {
 		return false;
 	}
-	return errorInfos[code as ErrorCode]?.severity === 'warning';
+	const severity = errorInfos[code as ErrorCode]?.severity;
+	return severity === 'warning'
+		|| severity === 'hint';
 }

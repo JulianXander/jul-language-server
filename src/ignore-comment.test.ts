@@ -32,6 +32,12 @@ describe('getIgnoreCommentCodeActions', () => {
 			newText: '\t#ignore JUL2800\n',
 		}]);
 	});
+	it('offers the comment for hints', () => {
+		const actions = getIgnoreCommentCodeActions(uri, ['f = (value: Any) =>', '\t?(value)'], [
+			diagnostic(ErrorCode.branchingFallback, 1, 2, DiagnosticSeverity.Hint),
+		]);
+		expect(actions.map(action => action.title)).to.deep.equal(['Suppress JUL5156 for this line']);
+	});
 	// Fehler lassen sich nicht abschalten.
 	it('offers nothing for errors', () => {
 		const actions = getIgnoreCommentCodeActions(uri, ['a'], [
