@@ -515,3 +515,27 @@
 2026-12-01 17:04:46	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	signatureHelp	594	0.06	0.14	0.40	nach: Hinweis für _branch-Rückfall
 2026-12-01 17:04:46	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	documentSymbol	3	9.13	9.78	9.78	nach: Hinweis für _branch-Rückfall
 2026-12-01 17:04:46	2d54b0f+	jul-compiler e85d219+	ADV-DEV-56627	yugioh	semanticTokens	3	9.38	12.02	12.02	nach: Hinweis für _branch-Rückfall
+2026-12-02 10:05:23	d97d78e	jul-compiler 1b907f1+	ADV-DEV-56627	yugioh	didOpen -> diagnostics	53	10.11	268.92	2039.71	vor Branching-Postfix
+2026-12-02 10:05:23	d97d78e	jul-compiler 1b907f1+	ADV-DEV-56627	yugioh	didChange -> diagnostics	10	355.82	373.77	373.77	vor Branching-Postfix
+2026-12-02 10:05:23	d97d78e	jul-compiler 1b907f1+	ADV-DEV-56627	yugioh	tippen -> diagnostics	5	287.70	293.90	293.90	vor Branching-Postfix
+2026-12-02 10:05:23	d97d78e	jul-compiler 1b907f1+	ADV-DEV-56627	yugioh	tippen -> importeure fertig	5	887.55	894.26	894.26	vor Branching-Postfix
+2026-12-02 10:05:23	d97d78e	jul-compiler 1b907f1+	ADV-DEV-56627	yugioh	dauertippen -> diagnostics	3	378.49	388.65	388.65	vor Branching-Postfix
+2026-12-02 10:05:23	d97d78e	jul-compiler 1b907f1+	ADV-DEV-56627	yugioh	dauertippen -> max Abstand diagnostics	3	747.65	773.91	773.91	vor Branching-Postfix
+2026-12-02 10:05:23	d97d78e	jul-compiler 1b907f1+	ADV-DEV-56627	yugioh	hover	594	0.08	0.20	1.09	vor Branching-Postfix
+2026-12-02 10:05:23	d97d78e	jul-compiler 1b907f1+	ADV-DEV-56627	yugioh	definition	594	0.06	0.11	0.25	vor Branching-Postfix
+2026-12-02 10:05:23	d97d78e	jul-compiler 1b907f1+	ADV-DEV-56627	yugioh	completion	594	1.90	3.11	8.70	vor Branching-Postfix
+2026-12-02 10:05:23	d97d78e	jul-compiler 1b907f1+	ADV-DEV-56627	yugioh	signatureHelp	594	0.06	0.14	2.95	vor Branching-Postfix
+2026-12-02 10:05:23	d97d78e	jul-compiler 1b907f1+	ADV-DEV-56627	yugioh	documentSymbol	3	9.16	9.25	9.25	vor Branching-Postfix
+2026-12-02 10:05:23	d97d78e	jul-compiler 1b907f1+	ADV-DEV-56627	yugioh	semanticTokens	3	12.43	14.14	14.14	vor Branching-Postfix
+2026-12-02 10:20:28	d97d78e+	jul-compiler 1b907f1+	ADV-DEV-56627	yugioh	didOpen -> diagnostics	53	13.20	270.76	2031.67	nach Branching-Postfix
+2026-12-02 10:20:28	d97d78e+	jul-compiler 1b907f1+	ADV-DEV-56627	yugioh	didChange -> diagnostics	10	349.82	367.00	367.00	nach Branching-Postfix
+2026-12-02 10:20:28	d97d78e+	jul-compiler 1b907f1+	ADV-DEV-56627	yugioh	tippen -> diagnostics	5	295.23	312.72	312.72	nach Branching-Postfix
+2026-12-02 10:20:28	d97d78e+	jul-compiler 1b907f1+	ADV-DEV-56627	yugioh	tippen -> importeure fertig	5	913.38	988.95	988.95	nach Branching-Postfix
+2026-12-02 10:20:28	d97d78e+	jul-compiler 1b907f1+	ADV-DEV-56627	yugioh	dauertippen -> diagnostics	3	384.30	388.70	388.70	nach Branching-Postfix
+2026-12-02 10:20:28	d97d78e+	jul-compiler 1b907f1+	ADV-DEV-56627	yugioh	dauertippen -> max Abstand diagnostics	3	769.15	779.60	779.60	nach Branching-Postfix
+2026-12-02 10:20:28	d97d78e+	jul-compiler 1b907f1+	ADV-DEV-56627	yugioh	hover	594	0.08	0.19	0.69	nach Branching-Postfix
+2026-12-02 10:20:28	d97d78e+	jul-compiler 1b907f1+	ADV-DEV-56627	yugioh	definition	594	0.06	0.14	0.36	nach Branching-Postfix
+2026-12-02 10:20:28	d97d78e+	jul-compiler 1b907f1+	ADV-DEV-56627	yugioh	completion	594	1.91	3.47	6.78	nach Branching-Postfix
+2026-12-02 10:20:28	d97d78e+	jul-compiler 1b907f1+	ADV-DEV-56627	yugioh	signatureHelp	594	0.06	0.11	0.35	nach Branching-Postfix
+2026-12-02 10:20:28	d97d78e+	jul-compiler 1b907f1+	ADV-DEV-56627	yugioh	documentSymbol	3	9.46	9.47	9.47	nach Branching-Postfix
+2026-12-02 10:20:28	d97d78e+	jul-compiler 1b907f1+	ADV-DEV-56627	yugioh	semanticTokens	3	10.82	12.27	12.27	nach Branching-Postfix

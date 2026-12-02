@@ -126,14 +126,14 @@ m = e/mes¦sage`;
 	//#region Branching als Anweisung
 	it('das ? eines Branchings als Anweisung sagt, dass ein Treffer die Funktion beendet', () => {
 		const code = `f = (x: Integer) =>
-	¦?(x)
+	x ¦?
 		[0] => 1
 	2`;
 		expect(hoverAt(code)).to.equal(statementBranchingHint);
 	});
 	it('das ? eines zugewiesenen Branchings zeigt keinen Hinweis', () => {
 		const code = `f = (x: Integer) =>
-	y = ¦?(x)
+	y = x ¦?
 		[0] => 1
 		() => 2
 	y`;
@@ -141,14 +141,14 @@ m = e/mes¦sage`;
 	});
 	it('ein Name im Rest hinter dem Branching zeigt seinen Typ', () => {
 		const code = `f = (x: Or(Integer Text)) =>
-	?(x)
+	x ?
 		[Integer] => 1
 	¦x`;
 		expect(hoverAt(code)).to.equal(typeMarkdown('Text'));
 	});
 	it('eine Definition im Rest hinter dem Branching zeigt ihren Typ', () => {
 		const code = `f = (x: Integer) =>
-	?(x)
+	x ?
 		[0] => 1
 	y = 2
 	¦y`;

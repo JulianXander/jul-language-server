@@ -94,7 +94,7 @@ m = e/mes¦sage`;
 	it('message an einem Record oder Error springt zum Feld von Error', () => {
 		const code = `Result = [value: Integer]
 getResult = (flag: Boolean) :> Or(Result Error) =>
-	?(flag)
+	flag ?
 		[true] => error(§kaputt§)
 	[value = 1]
 m = getResult(true)/mes¦sage`;

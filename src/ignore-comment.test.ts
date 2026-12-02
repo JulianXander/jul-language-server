@@ -33,7 +33,7 @@ describe('getIgnoreCommentCodeActions', () => {
 		}]);
 	});
 	it('offers the comment for hints', () => {
-		const actions = getIgnoreCommentCodeActions(uri, ['f = (value: Any) =>', '\t?(value)'], [
+		const actions = getIgnoreCommentCodeActions(uri, ['f = (value: Any) =>', '\tvalue ?'], [
 			diagnostic(ErrorCode.branchingFallback, 1, 2, DiagnosticSeverity.Hint),
 		]);
 		expect(actions.map(action => action.title)).to.deep.equal(['Suppress JUL5156 for this line']);
